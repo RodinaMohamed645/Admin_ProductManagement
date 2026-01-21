@@ -23,29 +23,26 @@ namespace product_UserMangement.Data
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            base.OnModelCreating(modelBuilder); // مهم لو هتستخدمي Identity
+            base.OnModelCreating(modelBuilder); 
 
-            // ==============================
-            // Customer ↔ Invoice (One-to-Many)
-            // ==============================
+        
             modelBuilder.Entity<Invoice>()
                 .HasOne(i => i.Customer)
                 .WithMany(c => c.Invoices)
                 .HasForeignKey(i => i.CustomerId)
                 .OnDelete(DeleteBehavior.Cascade); 
 
-            // ==============================
-            // Invoice ↔ InvoiceItem (One-to-Many)
-            // ==============================
+            
+            // Invoice - InvoiceItem (One-to-Many)
+        
             modelBuilder.Entity<InvoiceItem>()
                        .HasOne(ii => ii.Invoice)
                        .WithMany(i => i.InvoiceItems)
                        .HasForeignKey(ii => ii.InvoiceId)
                        .OnDelete(DeleteBehavior.Cascade);
 
-            // ==============================
-            // InvoiceItem ↔ Product (Many-to-One)
-            // ==============================
+            // InvoiceItem - Product (Many-to-One)
+           
             modelBuilder.Entity<InvoiceItem>()
                 .HasOne(ii => ii.Product)
                 .WithMany()
@@ -53,9 +50,9 @@ namespace product_UserMangement.Data
                 .OnDelete(DeleteBehavior.Restrict);
 
 
-            // ==============================
-            // Category ↔ Product (One-to-Many)
-            // ==============================
+          
+            // Category - Product (One-to-Many)
+           
             modelBuilder.Entity<Product>()
                 .HasOne(p => p.Category)
                 .WithMany(c => c.Products)
